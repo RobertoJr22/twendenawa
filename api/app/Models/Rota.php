@@ -36,4 +36,15 @@ class Rota extends Model
     {
         return $this->hasMany(Matricula::class);
     }
+
+    public function atribuicoes(): HasMany
+    {
+        return $this->hasMany(Atribuicao::class);
+    }
+
+    /** Nas rotas aninhadas (/rotas/{rota}/paragens/{paragem}) o plural em inglês daria "paragems". */
+    protected function childRouteBindingRelationshipName($childType): string
+    {
+        return $childType === 'paragem' ? 'paragens' : parent::childRouteBindingRelationshipName($childType);
+    }
 }

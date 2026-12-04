@@ -1,6 +1,9 @@
 <?php
 
+use App\Models\Escola;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
 /*
@@ -44,7 +47,22 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something()
+/** Cria um gestor da escola dada (ou de uma nova) e autentica-o. */
+function entrarComoGestor(?Escola $escola = null): User
 {
-    // ..
+    $escola ??= Escola::factory()->create();
+    $gestor = User::factory()->gestor()->create();
+    $escola->gestores()->attach($gestor->id, ['cargo' => 'Director']);
+    Sanctum::actingAs($gestor);
+
+    return $gestor;
+}
+
+/** Cria um admin e autentica-o. */
+function entrarComoAdmin(): User
+{
+    $admin = User::factory()->admin()->create();
+    Sanctum::actingAs($admin);
+
+    return $admin;
 }

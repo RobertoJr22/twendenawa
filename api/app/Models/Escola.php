@@ -16,6 +16,9 @@ class Escola extends Model
 
     protected $table = 'escolas';
 
+    /** Valores por omissão no modelo (iguais aos da BD), para estarem disponíveis logo após create(). */
+    protected $attributes = ['ativo' => true];
+
     protected $fillable = [
         'nome', 'nif', 'email', 'telefone', 'bairro_id', 'morada',
         'latitude', 'longitude', 'foto', 'ativo',

@@ -15,7 +15,7 @@ class ParagemFactory extends Factory
     {
         return [
             'rota_id' => Rota::factory(),
-            'ordem' => fake()->unique()->numberBetween(1, 100000),
+            'ordem' => fake()->unique()->numberBetween(1, 50000),
             'nome' => fake()->streetName(),
             'latitude' => fake()->latitude(-8.95, -8.75),
             'longitude' => fake()->longitude(13.15, 13.35),

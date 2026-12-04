@@ -40,9 +40,16 @@ class EscolaPolicy
         return $user->temPapel(Papel::Admin);
     }
 
-    /** Pode gerir a escola e tudo o que lhe pertence. */
+    /**
+     * Pode gerir a escola e tudo o que lhe pertence.
+     * Um gestor de uma escola desactivada pelo admin deixa de poder gerir.
+     */
     public function gerir(User $user, Escola $escola): bool
     {
-        return $user->temPapel(Papel::Admin) || $user->geresEscola($escola->id);
+        if ($user->temPapel(Papel::Admin)) {
+            return true;
+        }
+
+        return $escola->ativo && $user->geresEscola($escola->id);
     }
 }
