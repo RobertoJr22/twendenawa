@@ -55,4 +55,6 @@ Regras:
 
 Ver `docs/PLANO-V2.md` §10. Feito: 8.1 (base: login, registo, perfil, layout por papel,
 notificações em tempo real) e 8.2 (ligações: recebidos, enviados, activas, histórico, novo pedido
-com pesquisa por @username ou escola). As restantes páginas mostram "chega na sub-fase 8.x".
+com pesquisa por @username ou escola) e 8.3 (gestor: painel, turnos, rotas e paragens no mapa,
+veículos, motoristas, estudantes, atribuições, gestores). As restantes páginas mostram
+"chega na sub-fase 8.x".

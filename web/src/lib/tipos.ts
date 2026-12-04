@@ -134,3 +134,92 @@ export interface EstudanteACargo {
     turno: Turno | null
   } | null
 }
+
+export interface Escola extends EscolaResumo {
+  nif: string | null
+  email: string | null
+  morada: string | null
+  latitude: number | null
+  longitude: number | null
+  ativo: boolean
+  localizacao?: {
+    bairro: { id: number; nome: string }
+    distrito: { id: number; nome: string }
+    municipio: { id: number; nome: string }
+  }
+  gestores?: Gestor[]
+  totais?: { rotas: number; veiculos: number; turnos: number }
+}
+
+export interface Gestor {
+  id: number
+  nome: string
+  username: string | null
+  email: string | null
+  telefone: string | null
+  ativo: boolean
+  cargo: string | null
+}
+
+export interface ItemCatalogo {
+  id: number
+  nome: string
+  municipio_id?: number
+  distrito_id?: number
+  marca_id?: number
+}
+
+export interface Veiculo {
+  id: number
+  matricula: string
+  vin: string | null
+  capacidade: number
+  cor: string | null
+  ativo: boolean
+  modelo?: { id: number; nome: string; marca?: { id: number; nome: string } }
+  em_servico?: boolean
+}
+
+export interface MotoristaDaEscola {
+  ligacao_id: number
+  ligado_desde: string | null
+  motorista_id: number
+  utilizador: UtilizadorPublico
+  telefone: string | null
+  email: string | null
+  carta_numero: string | null
+  carta_validade: string | null
+  carta_expirada: boolean
+  atribuicao: { id: number; veiculo_id: number; rota_id: number; turno_id: number; inicio: string | null } | null
+}
+
+export interface Atribuicao {
+  id: number
+  activa: boolean
+  inicio: string | null
+  fim: string | null
+  motorista?: { id: number; utilizador: UtilizadorPublico }
+  veiculo?: Veiculo
+  rota?: Rota
+  turno?: Turno
+}
+
+export interface Ocorrencia {
+  id: number
+  viagem_id: number
+  categoria: 'atraso' | 'avaria' | 'incidente' | 'comportamento' | 'outro'
+  descricao: string
+  registada_em: string | null
+}
+
+export type EstadoViagem = 'preparacao' | 'em_curso' | 'concluida' | 'cancelada'
+
+export interface Painel {
+  dia: string
+  viagens: Record<EstadoViagem, number>
+  estudantes_transportados: number
+  ausencias_avisadas: number
+  ocorrencias: { total: number; ultimas: Ocorrencia[] }
+  frota: { motoristas_ligados: number; atribuicoes_activas: number; veiculos_activos: number }
+  atencao: { matriculas_sem_transporte: number; pedidos_pendentes: number; cartas_a_expirar_30_dias: number }
+}

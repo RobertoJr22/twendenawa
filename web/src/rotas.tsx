@@ -8,6 +8,14 @@ import { Registo } from '@/paginas/auth/Registo'
 import { EmBreve, NaoEncontrada } from '@/paginas/EmBreve'
 import { Ligacoes } from '@/paginas/Ligacoes'
 import { Notificacoes } from '@/paginas/Notificacoes'
+import { Atribuicoes } from '@/paginas/escola/Atribuicoes'
+import { Gestores } from '@/paginas/escola/Gestores'
+import { Matriculas } from '@/paginas/escola/Matriculas'
+import { Motoristas } from '@/paginas/escola/Motoristas'
+import { Painel } from '@/paginas/escola/Painel'
+import { Rotas } from '@/paginas/escola/Rotas'
+import { Turnos } from '@/paginas/escola/Turnos'
+import { Veiculos } from '@/paginas/escola/Veiculos'
 import { Perfil } from '@/paginas/Perfil'
 
 function Inicio() {
@@ -50,17 +58,16 @@ export const router = createBrowserRouter([
             path: 'escola',
             element: <ExigePapel papeis={['gestor_escola']} />,
             children: [
-              { index: true, element: <EmBreve titulo="Painel" subfase="8.3" /> },
-              ...porFazer([
-                ['viagens', 'Viagens', '8.4'],
-                ['matriculas', 'Estudantes', '8.3'],
-                ['motoristas', 'Motoristas', '8.3'],
-                ['atribuicoes', 'Atribuições', '8.3'],
-                ['rotas', 'Rotas e paragens', '8.3'],
-                ['turnos', 'Turnos', '8.3'],
-                ['veiculos', 'Veículos', '8.3'],
-                ['gestores', 'Gestores', '8.3'],
-              ]),
+              { index: true, element: <Painel /> },
+              { path: 'matriculas', element: <Matriculas /> },
+              { path: 'motoristas', element: <Motoristas /> },
+              { path: 'atribuicoes', element: <Atribuicoes /> },
+              { path: 'rotas', element: <Rotas /> },
+              { path: 'rotas/:rotaId', lazy: async () => ({ Component: (await import('@/paginas/escola/RotaDetalhe')).RotaDetalhe }) },
+              { path: 'turnos', element: <Turnos /> },
+              { path: 'veiculos', element: <Veiculos /> },
+              { path: 'gestores', element: <Gestores /> },
+              ...porFazer([['viagens', 'Viagens', '8.4']]),
             ],
           },
           {

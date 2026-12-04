@@ -156,7 +156,8 @@ Só para os gestores dessa escola. O id da escola vem de `GET /auth/eu`.
 - `gestores`: listar, adicionar, remover
 - `turnos`, `rotas`, `rotas/{rota}/paragens` (e `paragens/ordenar`), `veiculos`: CRUD
 - `motoristas`: motoristas ligados (os convites fazem-se em `/ligacoes`)
-- `matriculas`: estudantes matriculados; `PATCH matriculas/{id}` muda rota, paragem e turno
+- `matriculas`: estudantes matriculados (`?sem_transporte=1`: falta rota, paragem ou turno);
+  `PATCH matriculas/{id}` muda rota, paragem e turno
 - `atribuicoes`: motorista + veículo + rota + turno; `POST atribuicoes/{id}/terminar`
 - `viagens` (filtros `?dia=`, `?de=&ate=`, `?estado=`, `?tipo=`, ...), `viagens/{id}` (com os
   estudantes esperados), `viagens/{id}/trajecto`

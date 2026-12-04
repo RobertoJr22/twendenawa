@@ -24,7 +24,8 @@ class MatriculaController extends Controller
     /**
      * Listar matrículas
      *
-     * Por omissão só as aceites. Filtros: `estado`, `rota_id`, `turno_id`, `pesquisa` (nome ou username).
+     * Por omissão só as aceites. Filtros: `estado`, `rota_id`, `turno_id`, `pesquisa` (nome ou username)
+     * e `sem_transporte=1` (falta a rota, a paragem ou o turno).
      */
     public function index(Request $request, Escola $escola): AnonymousResourceCollection
     {
@@ -33,6 +34,7 @@ class MatriculaController extends Controller
             'rota_id' => ['nullable', 'integer'],
             'turno_id' => ['nullable', 'integer'],
             'pesquisa' => ['nullable', 'string', 'max:100'],
+            'sem_transporte' => ['nullable', 'boolean'],
             'por_pagina' => ['nullable', 'integer', 'between:1,100'],
         ]);
 
@@ -41,6 +43,8 @@ class MatriculaController extends Controller
             ->where('estado', $filtros['estado'] ?? EstadoLigacao::Aceite->value)
             ->when($filtros['rota_id'] ?? null, fn ($q, $id) => $q->where('rota_id', $id))
             ->when($filtros['turno_id'] ?? null, fn ($q, $id) => $q->where('turno_id', $id))
+            ->when($request->boolean('sem_transporte'), fn ($q) => $q
+                ->where(fn ($q) => $q->whereNull('rota_id')->orWhereNull('paragem_id')->orWhereNull('turno_id')))
             ->when($filtros['pesquisa'] ?? null, fn ($q, $termo) => $q->whereHas('estudante.user', fn ($q) => $q
                 ->where(fn ($q) => $q->where('nome', 'like', "%{$termo}%")->orWhere('username', 'like', "%{$termo}%"))))
             ->latest('updated_at')
