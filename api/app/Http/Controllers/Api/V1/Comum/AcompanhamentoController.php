@@ -14,6 +14,7 @@ use App\Models\Estudante;
 use App\Models\Matricula;
 use App\Models\Viagem;
 use App\Support\PartesDaLigacao;
+use App\Support\Trajecto;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -62,6 +63,10 @@ class AcompanhamentoController extends Controller
                 'longitude' => $posicao->longitude,
                 'registada_em' => $posicao->registada_em->toIso8601String(),
             ] : null,
+            // Com ?trajecto=1: o percurso feito até agora (últimos 500 pontos), para desenhar o mapa ao abrir.
+            'trajecto' => $request->boolean('trajecto') ? Trajecto::daViagem($viagem, 500) : null,
+            // Depois, as novas posições chegam em tempo real neste canal privado.
+            'canal' => "private-viagem.{$viagem->id}",
         ])->response();
     }
 

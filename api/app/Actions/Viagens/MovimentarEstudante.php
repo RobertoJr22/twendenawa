@@ -3,6 +3,7 @@
 namespace App\Actions\Viagens;
 
 use App\Enums\EstadoViagem;
+use App\Events\EmbarqueRegistado;
 use App\Models\Embarque;
 use App\Models\User;
 use App\Models\Viagem;
@@ -91,5 +92,6 @@ class MovimentarEstudante
             ->filter(fn (?User $u) => $u && $u->ativo);
 
         Notification::send($destinatarios, new MovimentoDoEstudante($embarque, $evento));
+        EmbarqueRegistado::dispatch($embarque, $evento, $embarque->viagem->escola_id);
     }
 }

@@ -5,6 +5,7 @@ namespace App\Actions\Viagens;
 use App\Enums\EstadoLigacao;
 use App\Enums\EstadoViagem;
 use App\Enums\TipoViagem;
+use App\Events\ViagemActualizada;
 use App\Models\Atribuicao;
 use App\Models\EscolaMotorista;
 use App\Models\Motorista;
@@ -44,7 +45,7 @@ class CicloDaViagem
         );
 
         try {
-            return Viagem::create([
+            $viagem = Viagem::create([
                 'escola_id' => $atribuicao->escola_id,
                 'atribuicao_id' => $atribuicao->id,
                 'motorista_id' => $motorista->id,
@@ -55,6 +56,9 @@ class CicloDaViagem
                 'data' => today()->toDateString(),
                 'estado' => EstadoViagem::Preparacao,
             ]);
+            ViagemActualizada::dispatch($viagem);
+
+            return $viagem;
         } catch (UniqueConstraintViolationException) {
             abort(409, $tipo === TipoViagem::Ida
                 ? 'A viagem de ida de hoje já foi feita.'
@@ -76,6 +80,7 @@ class CicloDaViagem
         );
 
         $viagem->update(['estado' => EstadoViagem::EmCurso, 'iniciada_em' => now()]);
+        ViagemActualizada::dispatch($viagem);
 
         return $viagem;
     }
@@ -95,6 +100,7 @@ class CicloDaViagem
         foreach ($aBordo as $embarque) {
             $this->movimentar->desembarcar($viagem, $embarque->estudante_id, terminando: true);
         }
+        ViagemActualizada::dispatch($viagem);
 
         return $viagem;
     }
@@ -109,6 +115,7 @@ class CicloDaViagem
         );
 
         $viagem->update(['estado' => EstadoViagem::Cancelada, 'terminada_em' => now()]);
+        ViagemActualizada::dispatch($viagem);
 
         return $viagem;
     }

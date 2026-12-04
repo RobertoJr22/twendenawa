@@ -21,10 +21,15 @@ class LigacaoActualizada extends Notification
 
     public function via(object $notifiable): array
     {
-        return ['database'];
+        return ['database', 'broadcast'];
     }
 
     public function databaseType(object $notifiable): string
+    {
+        return 'ligacao';
+    }
+
+    public function broadcastType(): string
     {
         return 'ligacao';
     }

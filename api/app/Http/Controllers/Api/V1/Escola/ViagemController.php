@@ -10,6 +10,8 @@ use App\Http\Resources\ViagemResource;
 use App\Models\Escola;
 use App\Models\Viagem;
 use App\Support\EstudantesEsperados;
+use App\Support\Trajecto;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Validation\Rule;
@@ -74,5 +76,15 @@ class ViagemController extends Controller
         return (new ViagemResource($viagem))->additional([
             'esperados' => EstudanteEsperadoResource::collection(EstudantesEsperados::lista($viagem)),
         ]);
+    }
+
+    /**
+     * Trajecto da viagem
+     *
+     * Todas as posições GPS por ordem, com a distância percorrida (em linha recta entre pontos).
+     */
+    public function trajecto(Escola $escola, Viagem $viagem): JsonResponse
+    {
+        return response()->json(['data' => Trajecto::daViagem($viagem)]);
     }
 }

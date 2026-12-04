@@ -15,10 +15,15 @@ class MovimentoDoEstudante extends Notification
 
     public function via(object $notifiable): array
     {
-        return ['database'];
+        return ['database', 'broadcast'];
     }
 
     public function databaseType(object $notifiable): string
+    {
+        return 'embarque';
+    }
+
+    public function broadcastType(): string
     {
         return 'embarque';
     }

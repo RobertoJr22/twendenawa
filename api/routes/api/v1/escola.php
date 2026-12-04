@@ -40,6 +40,7 @@ Route::prefix('escolas/{escola}')->name('escolas.')
 
         Route::get('viagens', [ViagemController::class, 'index'])->name('viagens.index');
         Route::get('viagens/{viagem}', [ViagemController::class, 'show'])->name('viagens.show');
+        Route::get('viagens/{viagem}/trajecto', [ViagemController::class, 'trajecto'])->name('viagens.trajecto');
 
         Route::get('motoristas', [MotoristaController::class, 'index'])->name('motoristas.index');
         Route::get('matriculas', [MatriculaController::class, 'index'])->name('matriculas.index');

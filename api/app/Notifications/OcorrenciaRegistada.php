@@ -15,10 +15,15 @@ class OcorrenciaRegistada extends Notification
 
     public function via(object $notifiable): array
     {
-        return ['database'];
+        return ['database', 'broadcast'];
     }
 
     public function databaseType(object $notifiable): string
+    {
+        return 'ocorrencia';
+    }
+
+    public function broadcastType(): string
     {
         return 'ocorrencia';
     }
