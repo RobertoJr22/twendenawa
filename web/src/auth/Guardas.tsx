@@ -35,7 +35,10 @@ export function ExigePapel({ papeis, children }: { papeis: Papel[]; children?: R
 /** Páginas de convidado (login, registo): quem já tem sessão vai para a sua página inicial. */
 export function SoConvidados() {
   const { utilizador, aCarregar } = useAuth()
+  const local = useLocation()
   if (aCarregar) return <ACarregar />
-  if (utilizador) return <Navigate to={INICIO[utilizador.papel]} replace />
+  // Depois do login, volta à página que pediu (guardada por ExigeSessao).
+  const de = (local.state as { de?: string } | null)?.de
+  if (utilizador) return <Navigate to={de ?? INICIO[utilizador.papel]} replace />
   return <Outlet />
 }

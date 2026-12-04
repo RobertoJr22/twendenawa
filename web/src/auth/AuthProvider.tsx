@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { createContext, useCallback, useContext, useEffect, useMemo, type ReactNode } from 'react'
-import { api, EVENTO_SESSAO_TERMINADA, token } from '@/lib/api'
+import { api, ApiError, EVENTO_SESSAO_TERMINADA, token } from '@/lib/api'
 import { desligarTempoReal } from '@/lib/tempo-real'
 import type { Recurso, Sessao, Utilizador } from '@/lib/tipos'
 
@@ -23,7 +23,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const { data: utilizador = null, isPending } = useQuery({
     queryKey: CHAVE_EU,
-    queryFn: async () => (token.ler() ? (await api.get<Recurso<Utilizador>>('/auth/eu')).data : null),
+    queryFn: async () => {
+      if (!token.ler()) return null
+      try {
+        return (await api.get<Recurso<Utilizador>>('/auth/eu')).data
+      } catch (erro) {
+        // Token expirado ou revogado: simplesmente sem sessão.
+        if (erro instanceof ApiError && erro.status === 401) return null
+        throw erro
+      }
+    },
     staleTime: 5 * 60_000,
     retry: false,
   })
@@ -31,8 +40,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const limpar = useCallback(() => {
     token.apagar()
     desligarTempoReal()
-    queryClient.clear()
+    // Não apaga a própria consulta da sessão (pode estar a decorrer): só a põe a null.
     queryClient.setQueryData(CHAVE_EU, null)
+    queryClient.removeQueries({ predicate: (q) => q.queryKey[0] !== CHAVE_EU[0] })
   }, [queryClient])
 
   // Um 401 em qualquer pedido termina a sessão neste separador.

@@ -58,3 +58,79 @@ export interface Notificacao {
 }
 
 export type ListaNotificacoes = Paginado<Notificacao> & { meta: Paginado<Notificacao>['meta'] & { nao_lidas: number } }
+
+export interface UtilizadorPublico {
+  id: number
+  nome: string
+  username: string | null
+  papel: Papel
+  papel_rotulo: string
+  foto: string | null
+}
+
+export interface Turno {
+  id: number
+  nome: string
+  hora_ida: string
+  hora_regresso: string
+  ativo: boolean
+}
+
+export interface Rota {
+  id: number
+  nome: string
+  descricao: string | null
+  ativo: boolean
+  total_paragens?: number
+  paragens?: Paragem[]
+}
+
+export interface Paragem {
+  id: number
+  ordem: number
+  nome: string
+  latitude: number | null
+  longitude: number | null
+}
+
+export type TipoLigacao = 'escola_motorista' | 'matricula' | 'encarregado_estudante'
+export type EstadoLigacao = 'pendente' | 'aceite' | 'recusado' | 'cancelado' | 'terminado'
+export type ParteLigacao = 'escola' | 'motorista' | 'estudante' | 'encarregado'
+export type AccaoLigacao = 'aceitar' | 'recusar' | 'cancelar' | 'terminar'
+
+export interface Ligacao {
+  id: number
+  tipo: TipoLigacao
+  tipo_rotulo: string
+  estado: EstadoLigacao
+  solicitado_por: ParteLigacao
+  minhas_partes: ParteLigacao[]
+  pode: Record<AccaoLigacao, boolean>
+  escola?: EscolaResumo
+  motorista?: UtilizadorPublico
+  estudante?: UtilizadorPublico
+  encarregado?: UtilizadorPublico
+  transporte?: {
+    rota: { id: number; nome: string } | null
+    paragem: { id: number; nome: string; ordem: number } | null
+    turno: Turno | null
+  }
+  parentesco?: string | null
+  pedido_em: string | null
+  respondido_em: string | null
+  terminado_em: string | null
+}
+
+export interface EstudanteACargo {
+  ligacao_id: number
+  parentesco: string | null
+  utilizador: UtilizadorPublico
+  tem_login: boolean
+  matricula: {
+    id: number
+    escola: EscolaResumo
+    rota: { id: number; nome: string } | null
+    paragem: { id: number; nome: string } | null
+    turno: Turno | null
+  } | null
+}

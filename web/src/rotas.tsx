@@ -6,6 +6,7 @@ import { INICIO } from '@/layout/menu'
 import { Entrar } from '@/paginas/auth/Entrar'
 import { Registo } from '@/paginas/auth/Registo'
 import { EmBreve, NaoEncontrada } from '@/paginas/EmBreve'
+import { Ligacoes } from '@/paginas/Ligacoes'
 import { Notificacoes } from '@/paginas/Notificacoes'
 import { Perfil } from '@/paginas/Perfil'
 
@@ -35,7 +36,7 @@ export const router = createBrowserRouter([
           { index: true, element: <Inicio /> },
           { path: 'perfil', element: <Perfil /> },
           { path: 'notificacoes', element: <Notificacoes /> },
-          ...porFazer([['ligacoes', 'Ligações', '8.2']]),
+          { path: 'ligacoes', element: <Ligacoes /> },
           {
             path: 'admin',
             element: <ExigePapel papeis={['admin']} />,

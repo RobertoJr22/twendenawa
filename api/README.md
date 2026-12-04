@@ -197,7 +197,7 @@ Nenhuma relação é criada à força: um lado pede, o outro aceita.
 | `matricula`             | escola ↔ estudante      | gestor: `username` (+ `rota_id`, `paragem_id`, `turno_id`); estudante: `escola_id`; encarregado: `escola_id` + `username` do estudante a cargo |
 | `encarregado_estudante` | encarregado ↔ estudante | qualquer dos dois: `username` do outro (+ `parentesco`)          |
 
-Estados: `pendente` → `aceite`, `recusada` ou `cancelada`; `aceite` → `terminada`.
+Estados: `pendente` → `aceite`, `recusado` ou `cancelado`; `aceite` → `terminado`.
 Acções em `POST /ligacoes/{tipo}/{id}/{accao}`: `aceitar` e `recusar` (o outro lado),
 `cancelar` (quem pediu), `terminar` (qualquer lado, depois de aceite).
 O campo `pode` de cada ligação diz que botões mostrar.
