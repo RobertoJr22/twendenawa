@@ -56,5 +56,12 @@ Regras:
 Ver `docs/PLANO-V2.md` §10. Feito: 8.1 (base: login, registo, perfil, layout por papel,
 notificações em tempo real) e 8.2 (ligações: recebidos, enviados, activas, histórico, novo pedido
 com pesquisa por @username ou escola) e 8.3 (gestor: painel, turnos, rotas e paragens no mapa,
-veículos, motoristas, estudantes, atribuições, gestores). As restantes páginas mostram
+veículos, motoristas, estudantes, atribuições, gestores) e 8.4 (viagens: lista do dia e viagem
+ao vivo no mapa para o gestor; motorista: viagem de hoje com abrir/iniciar/terminar/cancelar,
+embarques, ocorrências, envio do GPS e histórico). As restantes páginas mostram
 "chega na sub-fase 8.x".
+
+Tempo real nas viagens: a posição e o estado chegam no canal `viagem.{id}`; os embarques só no
+canal `escola.{id}` (têm dados dos estudantes). O GPS do motorista (`useEnvioGps`) guarda as
+leituras numa fila e envia-as de 10 em 10 s, em lotes de até 50; sem rede, ficam para a próxima.
+Para testar fora de horas, arranque a API com `VIAGEM_ANTECEDENCIA_MINUTOS=1440`.

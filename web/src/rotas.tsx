@@ -16,6 +16,8 @@ import { Painel } from '@/paginas/escola/Painel'
 import { Rotas } from '@/paginas/escola/Rotas'
 import { Turnos } from '@/paginas/escola/Turnos'
 import { Veiculos } from '@/paginas/escola/Veiculos'
+import { Viagens } from '@/paginas/escola/Viagens'
+import { Historico } from '@/paginas/motorista/Historico'
 import { Perfil } from '@/paginas/Perfil'
 
 function Inicio() {
@@ -67,15 +69,17 @@ export const router = createBrowserRouter([
               { path: 'turnos', element: <Turnos /> },
               { path: 'veiculos', element: <Veiculos /> },
               { path: 'gestores', element: <Gestores /> },
-              ...porFazer([['viagens', 'Viagens', '8.4']]),
+              { path: 'viagens', element: <Viagens /> },
+              { path: 'viagens/:viagemId', lazy: async () => ({ Component: (await import('@/paginas/escola/ViagemDetalhe')).ViagemDetalhe }) },
             ],
           },
           {
             path: 'motorista',
             element: <ExigePapel papeis={['motorista']} />,
             children: [
-              { index: true, element: <EmBreve titulo="Viagem de hoje" subfase="8.4" /> },
-              ...porFazer([['viagens', 'Histórico', '8.4']]),
+              // A viagem de hoje leva o mapa (Leaflet), por isso é carregada à parte.
+              { index: true, lazy: async () => ({ Component: (await import('@/paginas/motorista/ViagemDeHoje')).ViagemDeHoje }) },
+              { path: 'viagens', element: <Historico /> },
             ],
           },
           {

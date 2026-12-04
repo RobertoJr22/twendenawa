@@ -195,6 +195,7 @@ export interface MotoristaDaEscola {
 
 export interface Atribuicao {
   id: number
+  escola?: EscolaResumo
   activa: boolean
   inicio: string | null
   fim: string | null
@@ -222,4 +223,65 @@ export interface Painel {
   ocorrencias: { total: number; ultimas: Ocorrencia[] }
   frota: { motoristas_ligados: number; atribuicoes_activas: number; veiculos_activos: number }
   atencao: { matriculas_sem_transporte: number; pedidos_pendentes: number; cartas_a_expirar_30_dias: number }
+}
+
+export type TipoViagem = 'ida' | 'regresso'
+export type SituacaoEstudante = 'por_embarcar' | 'a_bordo' | 'desembarcou' | 'ausente'
+
+export interface Viagem {
+  id: number
+  tipo: TipoViagem
+  dia: string
+  estado: EstadoViagem
+  hora_prevista?: string | null
+  iniciada_em: string | null
+  terminada_em: string | null
+  atraso_minutos?: number | null
+  escola?: EscolaResumo
+  motorista?: { id: number; utilizador: UtilizadorPublico }
+  veiculo?: { id: number; matricula: string; cor: string | null }
+  rota?: { id: number; nome: string }
+  turno?: Turno
+  totais?: { embarcados: number; a_bordo: number; ausentes: number; ocorrencias: number }
+  embarques?: Embarque[]
+  ocorrencias?: Ocorrencia[]
+}
+
+export interface Embarque {
+  id: number
+  estudante_id: number
+  estudante?: UtilizadorPublico
+  paragem?: { id: number; nome: string; ordem: number } | null
+  situacao: SituacaoEstudante
+  embarcou_em: string | null
+  desembarcou_em: string | null
+}
+
+export interface Esperado {
+  estudante_id: number
+  estudante: UtilizadorPublico
+  paragem: { id: number; nome: string; ordem: number } | null
+  aviso_ausencia: { tipo: 'ida' | 'regresso' | 'dia_todo'; motivo: string | null } | null
+  situacao: SituacaoEstudante
+  embarcou_em: string | null
+  desembarcou_em: string | null
+}
+
+/** GET de uma viagem com a lista de esperados (escola e motorista). */
+export interface ViagemComEsperados {
+  data: Viagem
+  esperados: Esperado[]
+}
+
+export interface PontoTrajecto {
+  latitude: number
+  longitude: number
+  velocidade: number | null
+  registada_em: string
+}
+
+export interface Trajecto {
+  pontos: PontoTrajecto[]
+  distancia_km: number
+  total_pontos: number
 }
