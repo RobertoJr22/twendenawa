@@ -58,10 +58,14 @@ notificações em tempo real) e 8.2 (ligações: recebidos, enviados, activas, h
 com pesquisa por @username ou escola) e 8.3 (gestor: painel, turnos, rotas e paragens no mapa,
 veículos, motoristas, estudantes, atribuições, gestores) e 8.4 (viagens: lista do dia e viagem
 ao vivo no mapa para o gestor; motorista: viagem de hoje com abrir/iniciar/terminar/cancelar,
-embarques, ocorrências, envio do GPS e histórico). As restantes páginas mostram
+embarques, ocorrências, envio do GPS e histórico) e 8.5 (famílias: viagem actual ao vivo com a
+paragem do estudante realçada, histórico e avisos de ausência, para o estudante e para o
+encarregado; o encarregado regista filhos sem conta). As restantes páginas mostram
 "chega na sub-fase 8.x".
 
 Tempo real nas viagens: a posição e o estado chegam no canal `viagem.{id}`; os embarques só no
 canal `escola.{id}` (têm dados dos estudantes). O GPS do motorista (`useEnvioGps`) guarda as
 leituras numa fila e envia-as de 10 em 10 s, em lotes de até 50; sem rede, ficam para a próxima.
+As famílias não ouvem o canal da escola: a situação do estudante muda quando chega a notificação
+de embarque (canal do utilizador), e enquanto não há viagem a página verifica de minuto a minuto.
 Para testar fora de horas, arranque a API com `VIAGEM_ANTECEDENCIA_MINUTOS=1440`.

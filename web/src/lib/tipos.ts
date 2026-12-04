@@ -126,6 +126,7 @@ export interface EstudanteACargo {
   parentesco: string | null
   utilizador: UtilizadorPublico
   tem_login: boolean
+  perfil: { id: number; data_nascimento: string | null; idade: number | null; sexo: Sexo | null; endereco: string | null }
   matricula: {
     id: number
     escola: EscolaResumo
@@ -284,4 +285,38 @@ export interface Trajecto {
   pontos: PontoTrajecto[]
   distancia_km: number
   total_pontos: number
+}
+
+export type TipoAusencia = 'ida' | 'regresso' | 'dia_todo'
+
+export interface Ausencia {
+  id: number
+  estudante_id: number
+  dia: string
+  tipo: TipoAusencia
+  motivo: string | null
+  criado_em: string | null
+}
+
+/** GET viagem-actual da família (estudante ou encarregado). */
+export interface ViagemDaFamilia {
+  data: Viagem
+  minha_situacao: SituacaoEstudante
+  minha_paragem_id: number | null
+  paragens: Paragem[]
+  ultima_posicao: { latitude: number; longitude: number; registada_em: string } | null
+  trajecto: Trajecto | null
+  canal: string
+}
+
+/** Uma linha do histórico do estudante: o embarque com a viagem. */
+export interface EmbarqueComViagem extends Embarque {
+  viagem: Viagem
+}
+
+export interface PainelEstudante {
+  matricula: Ligacao | null
+  encarregados: { parentesco: string | null; utilizador: UtilizadorPublico }[]
+  proximas_ausencias: Ausencia[]
+  notificacoes_nao_lidas: number
 }

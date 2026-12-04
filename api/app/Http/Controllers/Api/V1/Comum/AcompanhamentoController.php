@@ -32,8 +32,8 @@ class AcompanhamentoController extends Controller
     /**
      * Viagem actual do estudante
      *
-     * A viagem aberta hoje na rota/turno da matrícula, com a situação do estudante (`minha_situacao`)
-     * e a última posição conhecida. `data: null` se não houver.
+     * A viagem aberta hoje na rota/turno da matrícula, com a situação do estudante (`minha_situacao`),
+     * as paragens da rota (`paragens`, `minha_paragem_id`) e a última posição conhecida. `data: null` se não houver.
      */
     public function viagemActual(Request $request, ?Estudante $estudante = null): JsonResponse
     {
@@ -58,6 +58,16 @@ class AcompanhamentoController extends Controller
 
         return (new ViagemResource($viagem))->additional([
             'minha_situacao' => $embarque ? (new EmbarqueResource($embarque))->toArray($request)['situacao'] : 'por_embarcar',
+            // Para desenhar a rota no mapa e realçar a paragem do estudante.
+            'minha_paragem_id' => $matricula->paragem_id,
+            'paragens' => $viagem->rota->paragens()->orderBy('ordem')->get(['id', 'ordem', 'nome', 'latitude', 'longitude'])
+                ->map(fn ($p) => [
+                    'id' => $p->id,
+                    'ordem' => $p->ordem,
+                    'nome' => $p->nome,
+                    'latitude' => $p->latitude === null ? null : (float) $p->latitude,
+                    'longitude' => $p->longitude === null ? null : (float) $p->longitude,
+                ]),
             'ultima_posicao' => $posicao ? [
                 'latitude' => $posicao->latitude,
                 'longitude' => $posicao->longitude,

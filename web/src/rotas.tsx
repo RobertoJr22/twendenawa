@@ -18,6 +18,8 @@ import { Turnos } from '@/paginas/escola/Turnos'
 import { Veiculos } from '@/paginas/escola/Veiculos'
 import { Viagens } from '@/paginas/escola/Viagens'
 import { Historico } from '@/paginas/motorista/Historico'
+import { Estudantes } from '@/paginas/encarregado/Estudantes'
+import { AusenciasEstudante, HistoricoEstudante } from '@/paginas/estudante/Paginas'
 import { Perfil } from '@/paginas/Perfil'
 
 function Inicio() {
@@ -86,17 +88,18 @@ export const router = createBrowserRouter([
             path: 'estudante',
             element: <ExigePapel papeis={['estudante']} />,
             children: [
-              { index: true, element: <EmBreve titulo="Viagem actual" subfase="8.5" /> },
-              ...porFazer([
-                ['viagens', 'Histórico', '8.5'],
-                ['ausencias', 'Ausências', '8.5'],
-              ]),
+              { index: true, lazy: async () => ({ Component: (await import('@/paginas/estudante/ViagemActual')).ViagemActual }) },
+              { path: 'viagens', element: <HistoricoEstudante /> },
+              { path: 'ausencias', element: <AusenciasEstudante /> },
             ],
           },
           {
             path: 'encarregado',
             element: <ExigePapel papeis={['encarregado']} />,
-            children: [{ index: true, element: <EmBreve titulo="Os meus estudantes" subfase="8.5" /> }],
+            children: [
+              { index: true, element: <Estudantes /> },
+              { path: 'estudantes/:estudanteId', lazy: async () => ({ Component: (await import('@/paginas/encarregado/EstudanteDetalhe')).EstudanteDetalhe }) },
+            ],
           },
           { path: '*', element: <NaoEncontrada /> },
         ],

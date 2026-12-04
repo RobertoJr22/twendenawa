@@ -104,7 +104,10 @@ it('a família recebe o trajecto e o canal na viagem actual; a escola vê o traj
     $this->getJson("/api/v1/encarregado/estudantes/{$this->estudante->id}/viagem-actual?trajecto=1")
         ->assertJsonPath('ultima_posicao.latitude', -8.8187)
         ->assertJsonPath('trajecto.total_pontos', 2)
-        ->assertJsonPath('canal', "private-viagem.{$this->viagem->id}");
+        ->assertJsonPath('canal', "private-viagem.{$this->viagem->id}")
+        ->assertJsonPath('minha_paragem_id', $this->paragem->id)
+        ->assertJsonPath('paragens.0.nome', 'Mutamba')
+        ->assertJsonPath('paragens.0.latitude', -8.816);
 
     entrarComoGestor($this->escola);
     $resposta = $this->getJson("/api/v1/escolas/{$this->escola->id}/viagens/{$this->viagem->id}/trajecto")->assertOk();

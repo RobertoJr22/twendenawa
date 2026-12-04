@@ -58,6 +58,8 @@ export function useNotificacoesEmDirecto(utilizadorId: number) {
     echo.private(canal).notification((n: NotificacaoEmDirecto) => {
       if (n.mensagem) toast(n.mensagem)
       queryClient.invalidateQueries({ queryKey: CHAVE })
+      // Embarques e avisos de chegada mudam o que a família está a ver.
+      queryClient.invalidateQueries({ queryKey: ['familia'] })
       // Uma ligação aceite muda o perfil (ex.: escola do motorista) e as listas das sub-fases seguintes.
       if (n.type === 'ligacao') queryClient.invalidateQueries({ queryKey: ['ligacoes'] })
     })
