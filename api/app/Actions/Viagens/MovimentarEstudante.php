@@ -10,6 +10,7 @@ use App\Models\Viagem;
 use App\Notifications\MovimentoDoEstudante;
 use App\Support\EstudantesEsperados;
 use App\Support\PartesDaLigacao;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Validation\ValidationException;
 
@@ -27,7 +28,7 @@ class MovimentarEstudante
 
         abort_if($embarque->embarcou_em !== null, 409, 'O estudante já embarcou nesta viagem.');
 
-        $embarque->fill(['embarcou_em' => now(), 'ausente' => false])->save();
+        $this->gravar($embarque->fill(['embarcou_em' => now(), 'ausente' => false]));
         $this->avisar($embarque, 'embarcou');
 
         return $embarque;
@@ -58,10 +59,20 @@ class MovimentarEstudante
         abort_if($embarque->embarcou_em !== null, 409, 'O estudante já embarcou nesta viagem.');
         abort_if($embarque->ausente, 409, 'O estudante já está marcado como ausente.');
 
-        $embarque->fill(['ausente' => true])->save();
+        $this->gravar($embarque->fill(['ausente' => true]));
         $this->avisar($embarque, 'ausente');
 
         return $embarque;
+    }
+
+    /** Dois toques seguidos no mesmo estudante podem chegar ao mesmo tempo: o segundo recebe 409, não 500. */
+    private function gravar(Embarque $embarque): void
+    {
+        try {
+            $embarque->save();
+        } catch (UniqueConstraintViolationException) {
+            abort(409, 'Este movimento já foi registado. Actualize a lista.');
+        }
     }
 
     private function exigirActiva(Viagem $viagem): void

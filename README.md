@@ -15,21 +15,27 @@ tempo real. *"Vamos bem, vamos longe!"*
 
 ## API (desenvolvimento)
 
-Requisitos: PHP 8.2+ (com `pdo_sqlite` ou `pdo_mysql`) e Composer.
+Requisitos: PHP 8.3 (com `pdo_sqlite`) e Composer.
 
 ```bash
 cd api
 composer install
 cp .env.example .env
 php artisan key:generate
-php artisan migrate --seed
-php artisan serve          # http://localhost:8000
+php artisan migrate:fresh --seed   # dados de demonstração; senha de todas as contas: password
 ```
 
-- Estado da API: `GET http://localhost:8000/api/v1/estado`
-- Documentação interactiva: `http://localhost:8000/docs/api` (só em `APP_ENV=local`)
-- Testes: `php vendor/bin/pest`
-- Tempo real: `php artisan reverb:start`
+Depois, um processo por terminal:
 
-Por omissão o desenvolvimento usa SQLite (`api/database/database.sqlite`). Para MySQL,
-muda `DB_CONNECTION` e as variáveis `DB_*` no `api/.env`.
+```bash
+php artisan serve          # http://localhost:8000
+php artisan reverb:start   # tempo real, ws://localhost:8080
+php artisan queue:work     # entrega os eventos e as notificações
+```
+
+- Estado: `GET http://localhost:8000/api/v1/estado`
+- Documentação interactiva: `http://localhost:8000/docs/api` (só com `APP_ENV=local`)
+- Testes: `php artisan test`
+
+Contas de demonstração, convenções, mapa de endpoints e guia do tempo real para o
+frontend: **[api/README.md](api/README.md)**.

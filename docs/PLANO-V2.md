@@ -145,6 +145,8 @@ Convenções: respostas JSON padronizadas (`data`, `meta`, `errors`), paginaçã
 
 ## 5. Endpoints (resumo)
 
+> Resumo do plano original. Os caminhos reais ficaram um pouco diferentes (ver a secção 9); a referência actual é o [README da API](../api/README.md) e `/docs/api`.
+
 **Autenticação** — `POST /auth/registo` (só papéis públicos: motorista, estudante, encarregado — o papel **nunca** vem livre do cliente) · `POST /auth/login` · `POST /auth/logout` · `GET|PATCH /auth/eu`
 
 **Admin** — CRUD `/admin/escolas` (+ criar o 1.º gestor) · `/admin/utilizadores` (listar, activar/desactivar) · catálogos `/admin/marcas`, `/admin/modelos`
@@ -220,3 +222,36 @@ Cada fase termina com commit e testes a passar.
 3. **Vários gestores por escola** — aprovado (`escola_gestores`).
 4. **Ida e regresso são duas viagens separadas** — aprovado.
 5. Relatórios/estatísticas específicos — a definir mais tarde.
+
+---
+
+## 9. Estado após a Fase 7 e desvios ao plano
+
+Fases 0–7 concluídas: 91 rotas, documentação OpenAPI em `/docs/api`, testes Pest a passar e
+um teste ao vivo do tempo real (Reverb + fila) feito com sucesso. Guia para o frontend em
+[api/README.md](../api/README.md).
+
+**Diferenças em relação às secções 5 e 6:**
+
+| Plano | Implementado | Porquê |
+|---|---|---|
+| `/escola/turnos`, `/escola/rotas`, ... | `/escolas/{escola}/turnos`, ... | Um gestor pode gerir mais do que uma escola; a escola vai no caminho e as rotas filhas usam `scopeBindings` (id de outra escola → 404) |
+| `/escola/estudantes` | `/escolas/{escola}/matriculas` | O que a escola gere é a matrícula (rota, paragem, turno), não o estudante |
+| `/admin/marcas`, `/admin/modelos` | `/admin/catalogo/{tipo}` (municípios, distritos, bairros, marcas, modelos) | Um só controlador para todos os catálogos; apagar um item em uso dá 409 |
+| `/municipios`, `/distritos?municipio=` | `/catalogo/municipios/{id}/distritos`, `/catalogo/distritos/{id}/bairros` | Leitura pública, em árvore |
+| `GET .../estudantes-esperados`, `PATCH .../embarques/{id}` | `GET /motorista/viagens/{id}` traz `esperados`; `POST .../embarques` com `accao` (`embarcar`, `desembarcar`, `ausente`) | Um só pedido por toque do motorista; idempotente quanto possível (repetições dão 409) |
+| Campo `data` nas viagens e ausências | Campo `dia` | `data` colide com o envelope `{ "data": ... }` dos recursos |
+| Janela de tolerância ±30 min | Pode iniciar até 45 min antes da hora do turno (configurável); depois da hora é permitido e fica o atraso | Atrasar não deve bloquear o motorista |
+| Estudante sem login criado pelo encarregado **ou pela escola** (decisão 1) | Só o encarregado cria (`POST /encarregado/estudantes`); a escola matricula por pedido de ligação | Evita que a escola crie perfis de crianças sem a família; a família continua dona da ligação |
+
+**Acrescentado ao plano:**
+- `GET /escolas/{escola}/painel`: números do dia, frota e pontos de atenção (matrículas sem transporte, pedidos pendentes, cartas a expirar).
+- `GET /escolas/{escola}/viagens/{id}/trajecto` e `?trajecto=1` na viagem actual das famílias (pontos e distância).
+- Aviso de **chegada próxima** (a menos de 500 m da paragem, configurável), uma vez por viagem e estudante.
+- Envio de posições em lote (até 50), para quando o telemóvel fica sem rede.
+- Canal `escola.{id}` para o painel dos gestores; notificações também em tempo real no canal do utilizador.
+- Campo `pode` nos recursos com acções, para o frontend saber que botões mostrar.
+
+**Ainda por fazer:** estatísticas gerais do admin e relatórios por motorista/veículo/rota
+(decisão 5: a definir); pagamentos; app móvel do motorista (a API já serve).
+

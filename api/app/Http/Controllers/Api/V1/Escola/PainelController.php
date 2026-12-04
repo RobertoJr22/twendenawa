@@ -34,7 +34,7 @@ class PainelController extends Controller
         $ocorrencias = Ocorrencia::whereIn('viagem_id', $idsHoje)->latest()->limit(5)->get();
 
         return response()->json(['data' => [
-            'data' => $hoje->toDateString(),
+            'dia' => $hoje->toDateString(),
             'viagens' => collect(EstadoViagem::cases())
                 ->mapWithKeys(fn (EstadoViagem $e) => [$e->value => (int) ($porEstado[$e->value] ?? 0)]),
             'estudantes_transportados' => Embarque::whereIn('viagem_id', $idsHoje)->whereNotNull('embarcou_em')
