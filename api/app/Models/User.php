@@ -79,6 +79,33 @@ class User extends Authenticatable
         return in_array($this->papel, $papeis, true);
     }
 
+    /** Nome da relação com o perfil deste papel (para eager loading), ou null. */
+    public function relacaoDoPerfil(): ?string
+    {
+        return match ($this->papel) {
+            Papel::Motorista => 'motorista',
+            Papel::Estudante => 'estudante',
+            Papel::Encarregado => 'encarregado',
+            Papel::GestorEscola => 'gestao.escola',
+            default => null,
+        };
+    }
+
+    /** Id da escola que este utilizador gere (só gestores). */
+    public function escolaGeridaId(): ?int
+    {
+        if ($this->papel !== Papel::GestorEscola) {
+            return null;
+        }
+
+        return $this->gestao?->escola_id;
+    }
+
+    public function geresEscola(int $escolaId): bool
+    {
+        return $this->escolaGeridaId() === $escolaId;
+    }
+
     /** Perfis sem email/senha (ex.: estudante pequeno) não podem iniciar sessão. */
     public function podeIniciarSessao(): bool
     {
