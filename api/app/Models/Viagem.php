@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Support\Carbon;
 
 /** Uma ida (casa → escola) ou um regresso (escola → casa), num dia. */
 class Viagem extends Model
@@ -38,6 +39,36 @@ class Viagem extends Model
     public function scopeActivas(Builder $query): Builder
     {
         return $query->whereIn('estado', [EstadoViagem::Preparacao, EstadoViagem::EmCurso]);
+    }
+
+    /** Contagens para os resumos (embarcados, a bordo, ausentes, ocorrências). */
+    public function scopeComTotais(Builder $query): Builder
+    {
+        return $query->withCount([
+            'embarques as embarcados_count' => fn ($q) => $q->whereNotNull('embarcou_em'),
+            'embarques as a_bordo_count' => fn ($q) => $q->whereNotNull('embarcou_em')->whereNull('desembarcou_em'),
+            'embarques as ausentes_count' => fn ($q) => $q->where('ausente', true),
+            'ocorrencias',
+        ]);
+    }
+
+    /** Hora marcada pelo turno para esta viagem (hora de ida ou de regresso, no dia da viagem). */
+    public function horaPrevista(): ?Carbon
+    {
+        $hora = $this->tipo === TipoViagem::Ida ? $this->turno?->hora_ida : $this->turno?->hora_regresso;
+
+        return $hora ? $this->data->copy()->setTimeFromTimeString($hora) : null;
+    }
+
+    /** Minutos de atraso no arranque (0 se arrancou a horas ou ainda não arrancou). */
+    public function atrasoMinutos(): int
+    {
+        $prevista = $this->horaPrevista();
+        if (! $prevista || ! $this->iniciada_em || $this->iniciada_em->lte($prevista)) {
+            return 0;
+        }
+
+        return (int) $prevista->diffInMinutes($this->iniciada_em);
     }
 
     public function escola(): BelongsTo

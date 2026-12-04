@@ -79,8 +79,8 @@ class PartesDaLigacao
         return $users->filter(fn (?User $u) => $u && $u->ativo)->values();
     }
 
-    /** @return Collection<int, User> */
-    private static function utilizadoresDoEstudante(Estudante $estudante): Collection
+    /** Quem recebe os avisos sobre um estudante: ele (se tiver login) e os encarregados aceites. @return Collection<int, User> */
+    public static function utilizadoresDoEstudante(Estudante $estudante): Collection
     {
         $encarregados = User::whereHas('encarregado.ligacoes', fn ($q) => $q
             ->where('estudante_id', $estudante->id)

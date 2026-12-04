@@ -89,4 +89,14 @@ class Escola extends Model
     {
         return $this->hasMany(Viagem::class);
     }
+
+    /** Rotas aninhadas /escolas/{escola}/...: o plural em inglês daria "atribuicaos", "viagems". */
+    protected function childRouteBindingRelationshipName($childType): string
+    {
+        return match ($childType) {
+            'atribuicao' => 'atribuicoes',
+            'viagem' => 'viagens',
+            default => parent::childRouteBindingRelationshipName($childType),
+        };
+    }
 }
