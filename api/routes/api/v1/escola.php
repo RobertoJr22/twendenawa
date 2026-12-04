@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Api\V1\Escola\EscolaController;
 use App\Http\Controllers\Api\V1\Escola\GestorController;
+use App\Http\Controllers\Api\V1\Escola\MatriculaController;
+use App\Http\Controllers\Api\V1\Escola\MotoristaController;
 use App\Http\Controllers\Api\V1\Escola\ParagemController;
 use App\Http\Controllers\Api\V1\Escola\RotaController;
 use App\Http\Controllers\Api\V1\Escola\TurnoController;
@@ -25,6 +27,10 @@ Route::prefix('escolas/{escola}')->name('escolas.')
         Route::post('gestores', [GestorController::class, 'store'])->name('gestores.store');
         Route::delete('gestores/{gestor}', [GestorController::class, 'destroy'])
             ->withoutScopedBindings()->name('gestores.destroy');
+
+        Route::get('motoristas', [MotoristaController::class, 'index'])->name('motoristas.index');
+        Route::get('matriculas', [MatriculaController::class, 'index'])->name('matriculas.index');
+        Route::patch('matriculas/{matricula}', [MatriculaController::class, 'update'])->name('matriculas.update');
 
         Route::apiResource('turnos', TurnoController::class);
         Route::apiResource('rotas', RotaController::class);
