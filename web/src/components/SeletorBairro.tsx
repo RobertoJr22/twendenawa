@@ -1,8 +1,7 @@
-import { useQuery } from '@tanstack/react-query'
 import { CampoLivre } from '@/components/Campo'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { api } from '@/lib/api'
-import type { ItemCatalogo, Recurso } from '@/lib/tipos'
+import { useCatalogo } from '@/lib/catalogo'
+import type { ItemCatalogo } from '@/lib/tipos'
 
 export interface Localizacao {
   municipio_id: string
@@ -10,20 +9,11 @@ export interface Localizacao {
   bairro_id: string
 }
 
-function useCatalogo(caminho: string | null) {
-  return useQuery({
-    queryKey: ['catalogo', caminho],
-    queryFn: async () => (await api.get<Recurso<ItemCatalogo[]>>(`/catalogo/${caminho}`)).data,
-    enabled: !!caminho,
-    staleTime: 10 * 60_000,
-  })
-}
-
 function Lista({ rotulo, valor, itens, aoMudar, desactivado, erro }: { rotulo: string; valor: string; itens?: ItemCatalogo[]; aoMudar: (v: string) => void; desactivado?: boolean; erro?: string }) {
   return (
     <CampoLivre rotulo={rotulo} erro={erro}>
       <Select value={valor} onValueChange={aoMudar} disabled={desactivado}>
-        <SelectTrigger className="w-full" aria-invalid={erro ? true : undefined}>
+        <SelectTrigger className="w-full" aria-label={rotulo} aria-invalid={erro ? true : undefined}>
           <SelectValue placeholder="Escolha" />
         </SelectTrigger>
         <SelectContent>

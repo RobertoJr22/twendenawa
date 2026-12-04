@@ -1,6 +1,6 @@
 # Twendenawa v2 — Plano de arquitectura
 
-> Estado: **proposta para aprovação**. Nada foi implementado ainda.
+> Estado: **Fases 0–8 concluídas** (API em `api/`, frontend em `web/`). Por fazer: ver o fim da §9.
 > Decisões já tomadas: Laravel 12 (só API) · monorepo `api/` + `web/` (React, depois) · base de dados nova (sem migrar dados) · autenticação por token (Sanctum) para servir web agora e app móvel depois.
 
 ---
@@ -276,4 +276,8 @@ ficam na API: o frontend mostra as mensagens de erro dela e usa o campo `pode` p
 | 8.6 | Admin (escolas, utilizadores, catálogo), revisão, README do `web/` |
 
 Cada sub-fase termina com commit, `tsc` e build sem erros.
+
+Concluída a 04/12/2026: as seis sub-fases, com testes Vitest para cada área e verificação ao vivo
+no browser (incluindo uma viagem com GPS, embarques e notificações às famílias). Estado das
+páginas por papel: `web/README.md`.
 

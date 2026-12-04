@@ -77,5 +77,8 @@ return [
         'endereco' => 'endereço',
         'carta_numero' => 'número da carta de condução',
         'carta_validade' => 'validade da carta de condução',
+        'descricao' => 'descrição',
+        'motivo' => 'motivo',
+        'parentesco' => 'parentesco',
     ],
 ];

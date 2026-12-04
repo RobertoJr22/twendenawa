@@ -5,7 +5,7 @@ Guia da API, contas de demonstração e eventos em tempo real: [api/README.md](.
 
 - Vite, React 19, TypeScript, React Router, TanStack Query
 - Tailwind 4 + shadcn/ui (componentes em `src/components/ui`)
-- Laravel Echo + pusher-js (tempo real); Leaflet + OpenStreetMap (mapas, a partir da 8.3)
+- Laravel Echo + pusher-js (tempo real); Leaflet + OpenStreetMap (mapas)
 - Vitest + Testing Library
 
 ## Correr
@@ -36,9 +36,15 @@ src/
   lib/api.ts          cliente da API: token, erros (ApiError com .status e .campo())
   lib/tempo-real.ts   ligação ao Reverb (Echo); eventos com ponto à frente: .posicao
   lib/tipos.ts        tipos das respostas da API
+  lib/catalogo.ts     useCatalogo (municípios, distritos, bairros, marcas, modelos)
   auth/               AuthProvider (sessão, login, registo, logout) e guardas de rota
   layout/             moldura da app e menu de cada papel
   notificacoes/       sino, hooks e notificações em directo
+  ligacoes/           pedidos de ligação (comum a todos os papéis)
+  escola/             hooks das páginas do gestor (/escolas/{id}/...)
+  viagens/            mapa da viagem, badges, hooks do motorista (GPS) e canais em tempo real
+  familia/            viagem actual, histórico e ausências (estudante e encarregado)
+  admin/              hooks e filtros das páginas de administração
   paginas/            uma pasta/ficheiro por área
   components/         componentes partilhados (Campo, Cabecalho, Paginacao, Logo) e ui/ (shadcn)
   rotas.tsx           todas as rotas
@@ -53,15 +59,16 @@ Regras:
 
 ## Estado
 
-Ver `docs/PLANO-V2.md` §10. Feito: 8.1 (base: login, registo, perfil, layout por papel,
-notificações em tempo real) e 8.2 (ligações: recebidos, enviados, activas, histórico, novo pedido
-com pesquisa por @username ou escola) e 8.3 (gestor: painel, turnos, rotas e paragens no mapa,
-veículos, motoristas, estudantes, atribuições, gestores) e 8.4 (viagens: lista do dia e viagem
-ao vivo no mapa para o gestor; motorista: viagem de hoje com abrir/iniciar/terminar/cancelar,
-embarques, ocorrências, envio do GPS e histórico) e 8.5 (famílias: viagem actual ao vivo com a
-paragem do estudante realçada, histórico e avisos de ausência, para o estudante e para o
-encarregado; o encarregado regista filhos sem conta). As restantes páginas mostram
-"chega na sub-fase 8.x".
+A Fase 8 (ver `docs/PLANO-V2.md` §10) está completa: todas as páginas de todos os papéis.
+
+| Papel        | Páginas                                                                                      |
+|--------------|----------------------------------------------------------------------------------------------|
+| Todos        | login, registo, perfil, notificações em tempo real, ligações                                  |
+| Admin        | escolas (criar com o primeiro gestor, editar, desactivar), utilizadores (pesquisa, filtros, activar/desactivar contas), catálogo (localização, marcas e modelos) |
+| Gestor       | painel, viagens ao vivo, estudantes, motoristas, atribuições, rotas e paragens no mapa, turnos, veículos, gestores |
+| Motorista    | viagem de hoje (abrir, iniciar, embarques, ocorrências, GPS, terminar) e histórico            |
+| Estudante    | viagem actual ao vivo, histórico, ausências                                                   |
+| Encarregado  | estudantes a cargo (com registo de filhos sem conta) e, por estudante, viagem, histórico e ausências |
 
 Tempo real nas viagens: a posição e o estado chegam no canal `viagem.{id}`; os embarques só no
 canal `escola.{id}` (têm dados dos estudantes). O GPS do motorista (`useEnvioGps`) guarda as

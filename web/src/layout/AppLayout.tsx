@@ -38,7 +38,9 @@ function Navegacao({ aoEscolher }: { aoEscolher?: () => void }) {
         <NavLink
           key={para}
           to={para}
-          end={para === INICIO[papel]}
+          // Só é exacto quando outro item do menu vive por baixo dele (ex.: /escola e /escola/viagens);
+          // assim "Os meus estudantes" continua marcado em /encarregado/estudantes/2.
+          end={MENUS[papel].some((i) => i.para.startsWith(para + '/'))}
           onClick={aoEscolher}
           className={({ isActive }) =>
             cn(

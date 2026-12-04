@@ -5,7 +5,10 @@ import { AppLayout } from '@/layout/AppLayout'
 import { INICIO } from '@/layout/menu'
 import { Entrar } from '@/paginas/auth/Entrar'
 import { Registo } from '@/paginas/auth/Registo'
-import { EmBreve, NaoEncontrada } from '@/paginas/EmBreve'
+import { NaoEncontrada } from '@/paginas/NaoEncontrada'
+import { Catalogo } from '@/paginas/admin/Catalogo'
+import { Escolas } from '@/paginas/admin/Escolas'
+import { Utilizadores } from '@/paginas/admin/Utilizadores'
 import { Ligacoes } from '@/paginas/Ligacoes'
 import { Notificacoes } from '@/paginas/Notificacoes'
 import { Atribuicoes } from '@/paginas/escola/Atribuicoes'
@@ -26,10 +29,6 @@ function Inicio() {
   const { utilizador } = useAuth()
   return <Navigate to={utilizador ? INICIO[utilizador.papel] : '/entrar'} replace />
 }
-
-/** Páginas ainda por fazer: [caminho, título, sub-fase]. */
-const porFazer = (lista: [string, string, string][]) =>
-  lista.map(([path, titulo, subfase]) => ({ path, element: <EmBreve titulo={titulo} subfase={subfase} /> }))
 
 export const router = createBrowserRouter([
   {
@@ -52,11 +51,11 @@ export const router = createBrowserRouter([
           {
             path: 'admin',
             element: <ExigePapel papeis={['admin']} />,
-            children: porFazer([
-              ['escolas', 'Escolas', '8.6'],
-              ['utilizadores', 'Utilizadores', '8.6'],
-              ['catalogo', 'Catálogo', '8.6'],
-            ]),
+            children: [
+              { path: 'escolas', element: <Escolas /> },
+              { path: 'utilizadores', element: <Utilizadores /> },
+              { path: 'catalogo', element: <Catalogo /> },
+            ],
           },
           {
             path: 'escola',

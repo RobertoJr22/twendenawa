@@ -1,4 +1,3 @@
-import { useQuery } from '@tanstack/react-query'
 import { Bus, Pencil, Plus, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { toast } from 'sonner'
@@ -14,8 +13,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Switch } from '@/components/ui/switch'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import { useDaEscola, useGravarNaEscola } from '@/escola/hooks'
-import { api, ApiError } from '@/lib/api'
-import type { ItemCatalogo, Recurso, Veiculo } from '@/lib/tipos'
+import { ApiError } from '@/lib/api'
+import { useCatalogo } from '@/lib/catalogo'
+import type { Veiculo } from '@/lib/tipos'
 
 interface Dados {
   marca_id: string
@@ -29,14 +29,6 @@ interface Dados {
 
 const VAZIO: Dados = { marca_id: '', modelo_id: '', matricula: '', vin: '', capacidade: '', cor: '', ativo: true }
 
-function useCatalogo(caminho: string | null) {
-  return useQuery({
-    queryKey: ['catalogo', caminho],
-    queryFn: async () => (await api.get<Recurso<ItemCatalogo[]>>(`/catalogo/${caminho}`)).data,
-    enabled: !!caminho,
-    staleTime: 10 * 60_000,
-  })
-}
 
 export function Veiculos() {
   const veiculos = useDaEscola<Veiculo[]>('veiculos')
