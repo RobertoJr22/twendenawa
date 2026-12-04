@@ -20,6 +20,7 @@ use App\Models\carteira;
 use App\Models\turno;
 use App\Models\viagem;
 use Carbon\Carbon;
+use App\Support\SocketToken;
 
 class MotoristaController extends Controller
 {
@@ -82,7 +83,10 @@ class MotoristaController extends Controller
             ->whereIn('estado', [1, 2]) // Verificando se a viagem está ativa ou em andamento
             ->first();
     
-        return view('Motorista.MainMotorista', compact('user','motoristaId', 'motorista', 'dados', 'carteira', 'turno', 'rota', 'aBordo', 'escola', 'viagem'));
+        // Token para o server.js: este motorista só publica a sua própria localização
+        $socketToken = SocketToken::emitir($user->id, [], $motorista->id);
+
+        return view('Motorista.MainMotorista', compact('user','motoristaId', 'motorista', 'dados', 'carteira', 'turno', 'rota', 'aBordo', 'escola', 'viagem', 'socketToken'));
     }
     
 

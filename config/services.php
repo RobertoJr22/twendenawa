@@ -28,6 +28,12 @@ return [
         'key' => env('RESEND_KEY'),
     ],
 
+    // Servidor Socket.IO (server.js) do rastreamento em tempo real
+    'socket' => [
+        'url' => env('SOCKET_URL', 'http://localhost:6001'),
+        'secret' => env('SOCKET_SECRET'),
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),

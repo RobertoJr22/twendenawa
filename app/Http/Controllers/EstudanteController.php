@@ -21,6 +21,7 @@ use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
 use App\Notifications\StudentEventNotification;
 use App\Notifications\EstudanteEventNotification;
+use App\Support\SocketToken;
 
 
 use function Laravel\Prompts\select;
@@ -118,7 +119,11 @@ class EstudanteController extends Controller
         return view('Estudante.MainEstudante', compact(
             'escolas','estudante','turno','rota', 'user', 'escola','responsaveis', 'notificacoes','viagem'
         ) + [
-            'motoristaId' => $viagem?->motoristas_id
+            'motoristaId' => $viagem?->motoristas_id,
+            // Token para o server.js: só pode ouvir o motorista da sua viagem activa
+            'socketToken' => $viagem
+                ? SocketToken::emitir($user->id, [$viagem->motoristas_id])
+                : null,
         ]);
     }
     

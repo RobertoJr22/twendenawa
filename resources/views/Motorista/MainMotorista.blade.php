@@ -168,7 +168,10 @@
             .bindPopup("<b>Você está aqui</b>")
             .openPopup();
 
-        const socket = io("https://01c6-102-214-36-148.ngrok-free.app", { transports: ["websocket"] }); // ou seu domínio público
+        const socket = io(@json(config('services.socket.url')), {
+            transports: ["websocket"],
+            auth: { token: @json($socketToken ?? null) },
+        });
 
         socket.on("connect", () => {
             console.log("✅ Conectado ao Socket.IO:", socket.id);

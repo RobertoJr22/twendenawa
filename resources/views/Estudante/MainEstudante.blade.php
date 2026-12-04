@@ -172,15 +172,8 @@
 
 <script>
     // Pegando o ID do motorista passado pelo controller
-    let motoristaId = "{{ $motoristaId }}";
-
-    // Verifica se motoristaId é válido
-    if (!motoristaId || isNaN(motoristaId)) {
-        console.warn("ID do motorista inválido, usando fallback");
-        motoristaId = "6"; // fallback temporário
-    } else {
-        console.log("ID do motorista recebido:", motoristaId);
-    }
+    const motoristaId = @json($motoristaId);
+    const socketToken = @json($socketToken ?? null);
 
     let map = L.map('map').setView([-8.8383, 13.2344], 13); // Posição inicial (Luanda)
 
@@ -190,27 +183,28 @@
 
     let marker = L.marker([-8.8383, 13.2344]).addTo(map);
 
-    const socket = io("https://01c6-102-214-36-148.ngrok-free.app", { transports: ["websocket"] });
+    // Só liga ao servidor de localização se houver uma viagem activa
+    if (motoristaId && socketToken) {
+        const socket = io(@json(config('services.socket.url')), {
+            transports: ["websocket"],
+            auth: { token: socketToken },
+        });
 
-    socket.on("connect", () => {
-        console.log("Conectado ao socket com ID:", socket.id);
+        socket.on("connect", () => {
+            socket.emit("entrarSala", motoristaId);
+        });
 
-        // Entrar na sala do motorista
-        console.log("Entrando na sala do motorista:", motoristaId);
-        socket.emit("entrarSala", motoristaId);
-    });
+        // Receber localização actualizada do motorista
+        socket.on("atualizacao-localizacao", (data) => {
+            const { latitude, longitude } = data;
+            marker.setLatLng([latitude, longitude]);
+            map.setView([latitude, longitude], 15);
+        });
 
-    // ✅ Receber localização atualizada do motorista
-    socket.on("atualizacao-localizacao", (data) => {
-        console.log("Localização recebida:", data);
-        const { latitude, longitude } = data;
-        marker.setLatLng([latitude, longitude]);
-        map.setView([latitude, longitude], 15);
-    });
-
-    socket.on("connect_error", (error) => {
-        console.error("Erro de conexão ao socket:", error);
-    });
+        socket.on("connect_error", (error) => {
+            console.error("Erro de conexão ao socket:", error.message);
+        });
+    }
 </script>
 
 @endsection

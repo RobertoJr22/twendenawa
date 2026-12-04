@@ -74,7 +74,10 @@
 
         const marker = L.marker([-8.8383, 13.2344]).addTo(map);
 
-        const socket = io("https://01c6-102-214-36-148.ngrok-free.app", { transports: ["websocket"] });
+        const socket = io(@json(config('services.socket.url')), {
+            transports: ["websocket"],
+            auth: { token: @json($socketToken ?? null) },
+        });
 
         socket.on("connect", () => {
             console.log("Conectado ao Socket.IO como responsável.");

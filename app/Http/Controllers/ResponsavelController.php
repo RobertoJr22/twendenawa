@@ -21,6 +21,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use App\Notifications\StudentEventNotification;
+use App\Support\SocketToken;
 
 
 class ResponsavelController extends Controller
@@ -108,6 +109,16 @@ class ResponsavelController extends Controller
         $responsavel = $user->responsavel;
         $relatorios = collect();
 
+        // Só o encarregado ligado (estado 1) a este estudante pode ver a viagem e o mapa
+        $ligado = $responsavel && DB::table('estudantes_responsavels')
+            ->where('responsavels_id', $responsavel->id)
+            ->where('estudantes_id', $id)
+            ->where('estado', 1)
+            ->exists();
+        if (! $ligado) {
+            abort(403);
+        }
+
         $viagem = DB::table('viagems as t1')
         ->leftJoin('dados_viagems as t2','t2.viagems_id','=','t1.id')
         ->join('estudantes as t3','t2.estudantes_id','=','t3.id')
@@ -163,7 +174,10 @@ class ResponsavelController extends Controller
         if(!$viagem){
             return redirect()->back()->with('error','Viagem não encontrada ou ja terminada');
         }
-        return view('Estudante.DetalhesViagem',compact('viagem', 'user', 'responsavel', 'relatorios'));
+        // Token para o server.js: só pode ouvir o motorista desta viagem
+        $socketToken = SocketToken::emitir($user->id, [$viagem->motoristas_id]);
+
+        return view('Estudante.DetalhesViagem',compact('viagem', 'user', 'responsavel', 'relatorios', 'socketToken'));
     }
 
     public function InfoEstudante($id)
