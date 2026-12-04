@@ -213,10 +213,10 @@ Cada fase termina com commit e testes a passar.
 
 ---
 
-## 8. Perguntas em aberto
+## 8. Decisões (04/12/2026)
 
-1. **Estudantes pequenos** (primária) sem email/telemóvel: o perfil deve poder ser criado pelo encarregado ou pela escola, sem login próprio?
-2. **Paragens com coordenadas** — aprovar? (é o que permite o aviso de "a chegar")
-3. **Vários gestores por escola** — aprovar?
-4. **Ida e regresso**: são duas viagens separadas (como proposto) ou uma viagem com duas pernas?
-5. Algum relatório/estatística específico que a escola ou o admin precisem?
+1. **Estudantes: login opcional.** Todo o estudante é um `user` (tem username para as ligações); o estudante pequeno fica sem email/senha e não inicia sessão — o perfil é criado pelo encarregado ou pela escola (`estudantes.criado_por_id`).
+2. **Rotas com paragens e coordenadas** — aprovado.
+3. **Vários gestores por escola** — aprovado (`escola_gestores`).
+4. **Ida e regresso são duas viagens separadas** — aprovado.
+5. Relatórios/estatísticas específicos — a definir mais tarde.
