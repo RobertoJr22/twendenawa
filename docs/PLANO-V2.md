@@ -255,3 +255,25 @@ um teste ao vivo do tempo real (Reverb + fila) feito com sucesso. Guia para o fr
 **Ainda por fazer:** estatísticas gerais do admin e relatórios por motorista/veículo/rota
 (decisão 5: a definir); pagamentos; app móvel do motorista (a API já serve).
 
+---
+
+## 10. Fase 8: frontend React (`web/`)
+
+**Decisões (04/12/2026):** Vite + React 19 + TypeScript; React Router; TanStack Query para os
+pedidos à API; Tailwind + shadcn/ui; Leaflet + OpenStreetMap para os mapas (sem chave);
+Laravel Echo + pusher-js para o tempo real; Vitest + Testing Library. Todos os cinco papéis.
+
+SPA que fala com a API só por token Bearer (guardado no `localStorage`). As regras de negócio
+ficam na API: o frontend mostra as mensagens de erro dela e usa o campo `pode` para os botões.
+
+| Sub-fase | Conteúdo |
+|---|---|
+| 8.1 | Base: projecto, cliente da API (token, 401/403/409/422), login, registo, perfil, layout e menu por papel, notificações com contador, ligação ao Reverb |
+| 8.2 | Ligações (caixa de entrada, enviados, pedir, aceitar/recusar/cancelar/terminar) e pesquisa |
+| 8.3 | Gestor: painel, turnos, rotas e paragens no mapa, veículos, motoristas, matrículas, atribuições, gestores |
+| 8.4 | Viagens: lista e viagem ao vivo no mapa (gestor); motorista: atribuição, abrir/iniciar/terminar, embarques, ocorrências, envio do GPS do telemóvel |
+| 8.5 | Famílias: viagem actual no mapa, histórico, ausências; encarregado: estudantes a cargo e filho sem login |
+| 8.6 | Admin (escolas, utilizadores, catálogo), revisão, README do `web/` |
+
+Cada sub-fase termina com commit, `tsc` e build sem erros.
+

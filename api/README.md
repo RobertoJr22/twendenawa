@@ -54,7 +54,7 @@ Criadas por `php artisan migrate:fresh --seed`. Senha de todas: **`password`**.
 | Login                          | Papel        | Situação                                                      |
 |--------------------------------|--------------|---------------------------------------------------------------|
 | `admin@twendenawa.test`        | admin        | Administra escolas, utilizadores e catálogo                   |
-| `gestor@twendenawa.test`       | gestor       | Gere o Colégio Kinaxixi                                       |
+| `gestor@twendenawa.test`       | gestor_escola | Gere o Colégio Kinaxixi                                       |
 | `motorista@twendenawa.test`    | motorista    | Ligado à escola, com atribuição (Hiace, Rota Alvalade, Manhã) |
 | `motorista2@twendenawa.test`   | motorista    | Tem um convite da escola por aceitar                          |
 | `encarregado@twendenawa.test`  | encarregado  | Encarregado da Ana (com login) e do Tomás (sem login)         |
@@ -90,7 +90,7 @@ e aceitam `?page=` e `?por_pagina=` (por omissão 20).
 - Os recursos com acções trazem **`pode`**: `{ "aceitar": true, "cancelar": false, ... }`. O frontend
   decide que botões mostrar a partir daqui, em vez de repetir as regras de negócio.
 
-**Papéis.** `admin`, `gestor`, `motorista`, `estudante`, `encarregado`, em `utilizador.papel`
+**Papéis.** `admin`, `gestor_escola`, `motorista`, `estudante`, `encarregado`, em `utilizador.papel`
 no login e em `GET /auth/eu`. Só motorista, estudante e encarregado se registam sozinhos;
 os gestores são criados pelo admin (com a escola) ou por outro gestor da mesma escola.
 
@@ -104,7 +104,7 @@ POST /api/v1/auth/login
 ```
 
 ```json
-{ "data": { "token": "1|abc...", "tipo_token": "Bearer", "utilizador": { "id": 2, "papel": "gestor", "...": "..." } } }
+{ "data": { "token": "1|abc...", "tipo_token": "Bearer", "utilizador": { "id": 2, "papel": "gestor_escola", "...": "..." } } }
 ```
 
 | Método | Caminho              | Para quê                                                 |

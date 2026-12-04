@@ -9,7 +9,7 @@ tempo real. *"Vamos bem, vamos longe!"*
 | Pasta | Conteúdo |
 |---|---|
 | `api/` | **v2** — backend em Laravel 12, só API REST (`/api/v1`), Sanctum, Reverb |
-| `web/` | **v2** — frontend em React (ainda por criar) |
+| `web/` | **v2** — frontend em React + TypeScript (Vite, shadcn/ui), em construção ([web/README.md](web/README.md)) |
 | `docs/` | Plano de arquitectura e decisões ([PLANO-V2.md](docs/PLANO-V2.md)) |
 | `legacy/` | **v1** — aplicação Laravel 11 com Blade, mantida só para consulta |
 
